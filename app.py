@@ -16,6 +16,7 @@ class FoodEntry(db.Model):
     protein = db.Column(db.Float)
     carbs = db.Column(db.Float)
     fat = db.Column(db.Float)
+    fiber = db.Column(db.Float)
 
 @app.route('/')
 def index():
@@ -36,6 +37,7 @@ def calories():
         'protein': sum(e.protein or 0 for e in entries),
         'carbs': sum(e.carbs or 0 for e in entries),
         'fat': sum(e.fat or 0 for e in entries),
+        'fiber': sum(e.fiber or 0 for e in entries),
     }
     return render_template('calories.html', entries=entries, totals=totals)
 
@@ -50,6 +52,7 @@ def add():
             protein=nutrition.get('protein'),
             carbs=nutrition.get('carbs'),
             fat=nutrition.get('fat'),
+            fiber=nutrition.get('fiber')
         )
         db.session.add(entry)
         db.session.commit()
