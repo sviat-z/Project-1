@@ -55,6 +55,13 @@ def add():
         db.session.commit()
     return redirect(url_for('calories'))
 
+@app.route('/delete/<int:entry_id>', methods=['POST'])
+def delete(entry_id):
+    entry = db.get_or_404(FoodEntry, entry_id)
+    db.session.delete(entry)
+    db.session.commit()
+    return redirect(url_for('calories'))
+
 with app.app_context():
     db.create_all()
 

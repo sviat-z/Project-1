@@ -36,6 +36,9 @@
                 {% else %}
                     <span>AI unavailable</span>
                 {% endif %}
+                                <form action="{{ url_for('delete', entry_id=entry.id) }}" method="POST" class="delete-form">
+                    <button type="submit" class="delete-btn" title="Delete">🗑</button>
+                </form>
             </div>
         </div>
     {% else %}

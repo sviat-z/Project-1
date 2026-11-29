@@ -122,3 +122,14 @@ button:hover {
 .entry-time { font-size: 0.85rem; color: #999; }
 .entry-macros { text-align: right; font-size: 0.85rem; color: #555; }
 .entry-macros strong { display: block; font-size: 1rem; color: #333; }
+/* Delete button */
+.delete-form { display: inline; }
+.delete-btn {
+    width: auto;
+    padding: 4px 8px;
+    margin-top: 4px;
+    background: none;
+    color: #999;
+    font-size: 0.9rem;
+}
+.delete-btn:hover { background: #fdecea; color: #d32f2f; }
