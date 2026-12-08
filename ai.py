@@ -9,7 +9,7 @@ client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 PROMPT = """You are a nutrition assistant.
 Estimate the nutrition for this meal: "{food}"
 Return ONLY JSON with these keys (numbers, no units):
-{{"calories": int, "protein": float, "carbs": float, "fat": float}}"""
+{{"calories": int, "protein": float, "carbs": float, "fat": float, "fiber": float}}"""
 
 def estimate_nutrition(food_text):
     """Повертає словник з калоріями і макросами, або None при помилці."""

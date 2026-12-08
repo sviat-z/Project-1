@@ -102,7 +102,7 @@ button:hover {
 /* Daily totals */
 .totals {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 12px;
     text-align: center;
 }
@@ -122,3 +122,51 @@ button:hover {
 .entry-time { font-size: 0.85rem; color: #999; }
 .entry-macros { text-align: right; font-size: 0.85rem; color: #555; }
 .entry-macros strong { display: block; font-size: 1rem; color: #333; }
+/* Delete button */
+.delete-form { display: inline; }
+.delete-btn {
+    width: auto;
+    padding: 4px 8px;
+    margin-top: 4px;
+    background: none;
+    color: #999;
+    font-size: 0.9rem;
+}
+.delete-btn:hover { background: #fdecea; color: #d32f2f; }
+
+/* Day navigation */
+.day-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+.day-nav h2 { margin-bottom: 0; }
+.day-nav a {
+    text-decoration: none;
+    font-size: 1.4rem;
+    color: #4CAF50;
+    padding: 0 8px;
+}
+.day-nav span { width: 30px; }
+
+/* Manual entry */
+.manual { margin-bottom: 12px; }
+.manual summary {
+    cursor: pointer;
+    color: #4CAF50;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+.manual-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 8px;
+}
+input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+}

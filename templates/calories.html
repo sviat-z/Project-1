@@ -4,25 +4,46 @@
 {% block content %}
 <h1>🍎 Calories</h1>
 
+{% if is_today %}
 <div class="card">
     <form action="{{ url_for('add') }}" method="POST">
         <input type="text" name="food" placeholder="What did you eat? (e.g. 2 eggs and toast)" required>
+        <details class="manual">
+            <summary>Enter nutrition manually (e.g. from label)</summary>
+            <div class="manual-grid">
+                <input type="number" name="calories" placeholder="kcal" min="0" step="1">
+                <input type="number" name="protein" placeholder="Protein g" min="0" step="0.1">
+                <input type="number" name="carbs" placeholder="Carbs g" min="0" step="0.1">
+                <input type="number" name="fat" placeholder="Fat g" min="0" step="0.1">
+                <input type="number" name="fiber" placeholder="Fiber g" min="0" step="0.1">
+            </div>
+        </details>
         <button type="submit">Add Food</button>
     </form>
 </div>
+{% endif %}
 
 <div class="card">
-    <h2>Today</h2>
+    <div class="day-nav">
+        <a href="{{ url_for('calories', date=prev_day.isoformat()) }}">←</a>
+        <h2>{{ 'Today' if is_today else selected.strftime('%a, %d %b %Y') }}</h2>
+        {% if not is_today %}
+            <a href="{{ url_for('calories', date=next_day.isoformat()) }}">→</a>
+        {% else %}
+            <span></span>
+        {% endif %}
+    </div>
     <div class="totals">
         <div><strong>{{ totals.calories }}</strong><span>kcal</span></div>
         <div><strong>{{ totals.protein|round(1) }}g</strong><span>protein</span></div>
         <div><strong>{{ totals.carbs|round(1) }}g</strong><span>carbs</span></div>
         <div><strong>{{ totals.fat|round(1) }}g</strong><span>fat</span></div>
+        <div><strong>{{ totals.fiber|round(1) }}g</strong><span>fiber</span></div>
     </div>
 </div>
 
 <div class="card">
-    <h2>Today's Food</h2>
+    <h2>Food</h2>
     {% for entry in entries %}
         <div class="entry">
             <div>
@@ -32,10 +53,13 @@
             <div class="entry-macros">
                 {% if entry.calories is not none %}
                     <strong>{{ entry.calories }} kcal</strong>
-                    <span>P {{ entry.protein }} · C {{ entry.carbs }} · F {{ entry.fat }}</span>
+                    <span>P {{ entry.protein }} · C {{ entry.carbs }} · F {{ entry.fat }} · Fb {{ entry.fiber }}</span>
                 {% else %}
                     <span>AI unavailable</span>
                 {% endif %}
+                <form action="{{ url_for('delete', entry_id=entry.id) }}" method="POST" class="delete-form">
+                    <button type="submit" class="delete-btn" title="Delete">🗑</button>
+                </form>
             </div>
         </div>
     {% else %}
