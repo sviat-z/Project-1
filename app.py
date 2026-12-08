@@ -18,6 +18,13 @@ class FoodEntry(db.Model):
     fat = db.Column(db.Float)
     fiber = db.Column(db.Float)
 
+def to_number(value, cast=float):
+    """Рядок з форми -> число, або None якщо порожньо чи некоректно."""
+    try:
+        return cast(value) if value else None
+    except ValueError:
+        return None
+
 @app.route('/')
 def index():
     return render_template('index.html')
@@ -58,18 +65,33 @@ def calories():
 @app.route('/add', methods=['POST'])
 def add():
     food = request.form.get('food')
-    if food:
-        nutrition = estimate_nutrition(food) or {}  # {} якщо AI повернув None
-        entry = FoodEntry(
-            food=food,
-            calories=nutrition.get('calories'),
-            protein=nutrition.get('protein'),
-            carbs=nutrition.get('carbs'),
-            fat=nutrition.get('fat'),
-            fiber=nutrition.get('fiber')
-        )
-        db.session.add(entry)
-        db.session.commit()
+    if not food:
+        return redirect(url_for('calories'))
+
+    manual = {
+        'calories': to_number(request.form.get('calories'), int),
+        'protein': to_number(request.form.get('protein')),
+        'carbs': to_number(request.form.get('carbs')),
+        'fat': to_number(request.form.get('fat')),
+        'fiber': to_number(request.form.get('fiber')),
+    }
+
+    if any(v is not None for v in manual.values()):
+        # Користувач ввів цифри сам: AI не питаємо, порожні поля = 0
+        nutrition = {k: (v or 0) for k, v in manual.items()}
+    else:
+        nutrition = estimate_nutrition(food) or {}
+
+    entry = FoodEntry(
+        food=food,
+        calories=nutrition.get('calories'),
+        protein=nutrition.get('protein'),
+        carbs=nutrition.get('carbs'),
+        fat=nutrition.get('fat'),
+        fiber=nutrition.get('fiber'),
+    )
+    db.session.add(entry)
+    db.session.commit()
     return redirect(url_for('calories'))
 
 @app.route('/delete/<int:entry_id>', methods=['POST'])

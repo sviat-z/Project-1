@@ -8,6 +8,16 @@
 <div class="card">
     <form action="{{ url_for('add') }}" method="POST">
         <input type="text" name="food" placeholder="What did you eat? (e.g. 2 eggs and toast)" required>
+        <details class="manual">
+            <summary>Enter nutrition manually (e.g. from label)</summary>
+            <div class="manual-grid">
+                <input type="number" name="calories" placeholder="kcal" min="0" step="1">
+                <input type="number" name="protein" placeholder="Protein g" min="0" step="0.1">
+                <input type="number" name="carbs" placeholder="Carbs g" min="0" step="0.1">
+                <input type="number" name="fat" placeholder="Fat g" min="0" step="0.1">
+                <input type="number" name="fiber" placeholder="Fiber g" min="0" step="0.1">
+            </div>
+        </details>
         <button type="submit">Add Food</button>
     </form>
 </div>
