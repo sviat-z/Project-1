@@ -12,7 +12,11 @@ A web app for tracking calories and daily activity, with AI-powered nutrition an
 - Entries stored in a SQLite database
 
 ## Planned
+## Planned
 - User profile (weight, height, goals) with daily calorie and nutrient targets
+- Activity tracking (steps, workouts)
+- Food recognition from photos
+- Dashboard with charts and AI analysis
 
 ## Tech Stack
 - Python, Flask
