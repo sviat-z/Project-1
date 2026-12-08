@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.3.0] - 2026-12-08
+### Added
+- Delete button for food entries
+- Day-by-day history with previous/next navigation
+- Manual nutrition entry (e.g. from a food label), skips the AI call
+- Fiber tracking
+
+### Fixed
+- requirements.txt now lists the actual dependencies
+
 ## [0.2.0] - 2026-11-27
 ### Added
 - AI nutrition estimation from text using Gemini API (gemini-3.5-flash-lite)
