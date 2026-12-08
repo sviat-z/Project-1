@@ -1,6 +1,6 @@
 from flask import Flask, render_template, request, redirect, url_for
 from flask_sqlalchemy import SQLAlchemy
-from datetime import datetime, date
+from datetime import datetime, date, timedelta
 from ai import estimate_nutrition
 
 app = Flask(__name__)
@@ -24,14 +24,20 @@ def index():
 
 @app.route('/calories')
 def calories():
-    # Тільки записи за сьогодні
-    today_start = datetime.combine(date.today(), datetime.min.time())
+    # Дата з адреси (/calories?date=2026-11-29), інакше сьогодні
+    date_str = request.args.get('date')
+    try:
+        selected = date.fromisoformat(date_str) if date_str else date.today()
+    except ValueError:
+        selected = date.today()  # некоректна дата в адресі
+
+    day_start = datetime.combine(selected, datetime.min.time())
+    day_end = day_start + timedelta(days=1)
     entries = (FoodEntry.query
-               .filter(FoodEntry.date >= today_start)
+               .filter(FoodEntry.date >= day_start, FoodEntry.date < day_end)
                .order_by(FoodEntry.date.desc())
                .all())
 
-    # Сума за день (None рахуємо як 0)
     totals = {
         'calories': sum(e.calories or 0 for e in entries),
         'protein': sum(e.protein or 0 for e in entries),
@@ -39,7 +45,15 @@ def calories():
         'fat': sum(e.fat or 0 for e in entries),
         'fiber': sum(e.fiber or 0 for e in entries),
     }
-    return render_template('calories.html', entries=entries, totals=totals)
+    return render_template(
+        'calories.html',
+        entries=entries,
+        totals=totals,
+        selected=selected,
+        prev_day=selected - timedelta(days=1),
+        next_day=selected + timedelta(days=1),
+        is_today=(selected == date.today()),
+    )
 
 @app.route('/add', methods=['POST'])
 def add():
@@ -63,7 +77,7 @@ def delete(entry_id):
     entry = db.get_or_404(FoodEntry, entry_id)
     db.session.delete(entry)
     db.session.commit()
-    return redirect(url_for('calories'))
+    return redirect(request.referrer or url_for('calories'))
 
 with app.app_context():
     db.create_all()

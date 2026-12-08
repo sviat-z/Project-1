@@ -4,15 +4,25 @@
 {% block content %}
 <h1>🍎 Calories</h1>
 
+{% if is_today %}
 <div class="card">
     <form action="{{ url_for('add') }}" method="POST">
         <input type="text" name="food" placeholder="What did you eat? (e.g. 2 eggs and toast)" required>
         <button type="submit">Add Food</button>
     </form>
 </div>
+{% endif %}
 
 <div class="card">
-    <h2>Today</h2>
+    <div class="day-nav">
+        <a href="{{ url_for('calories', date=prev_day.isoformat()) }}">←</a>
+        <h2>{{ 'Today' if is_today else selected.strftime('%a, %d %b %Y') }}</h2>
+        {% if not is_today %}
+            <a href="{{ url_for('calories', date=next_day.isoformat()) }}">→</a>
+        {% else %}
+            <span></span>
+        {% endif %}
+    </div>
     <div class="totals">
         <div><strong>{{ totals.calories }}</strong><span>kcal</span></div>
         <div><strong>{{ totals.protein|round(1) }}g</strong><span>protein</span></div>
@@ -23,7 +33,7 @@
 </div>
 
 <div class="card">
-    <h2>Today's Food</h2>
+    <h2>Food</h2>
     {% for entry in entries %}
         <div class="entry">
             <div>
@@ -37,7 +47,7 @@
                 {% else %}
                     <span>AI unavailable</span>
                 {% endif %}
-                                <form action="{{ url_for('delete', entry_id=entry.id) }}" method="POST" class="delete-form">
+                <form action="{{ url_for('delete', entry_id=entry.id) }}" method="POST" class="delete-form">
                     <button type="submit" class="delete-btn" title="Delete">🗑</button>
                 </form>
             </div>

@@ -133,3 +133,19 @@ button:hover {
     font-size: 0.9rem;
 }
 .delete-btn:hover { background: #fdecea; color: #d32f2f; }
+
+/* Day navigation */
+.day-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+.day-nav h2 { margin-bottom: 0; }
+.day-nav a {
+    text-decoration: none;
+    font-size: 1.4rem;
+    color: #4CAF50;
+    padding: 0 8px;
+}
+.day-nav span { width: 30px; }
