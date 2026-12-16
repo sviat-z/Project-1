@@ -41,6 +41,16 @@ def to_number(value, cast=float):
         return None
 
 
+def get_targets():
+    """Денна норма з профілю, або None, якщо профілю ще немає."""
+    user = db.session.get(Profile, 1)
+    if user is None:
+        return None
+    return calculate_targets(
+        user.weight, user.height, user.age, user.sex, user.activity, user.goal
+    )
+
+
 @app.route("/")
 def index():
     return render_template("index.html")
@@ -74,6 +84,7 @@ def calories():
         "calories.html",
         entries=entries,
         totals=totals,
+        targets=get_targets(),
         selected=selected,
         prev_day=selected - timedelta(days=1),
         next_day=selected + timedelta(days=1),
@@ -154,11 +165,7 @@ def profile():
             db.session.commit()
             return redirect(url_for("profile"))
 
-    targets = None
-    if user:
-        targets = calculate_targets(
-            user.weight, user.height, user.age, user.sex, user.activity, user.goal
-        )
+    targets = get_targets()
     return render_template("profile.html", profile=user, targets=targets, error=error)
 
 
