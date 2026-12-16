@@ -2,7 +2,7 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8">
-        <meta name="viewport" content="width = device-width, initial-scale=1">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{% block title %}Health Tracker{% endblock%}</title>
         <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
     </head>
@@ -12,6 +12,7 @@
             <div class="nav-links">
                 <a href="{{ url_for('index')}}">Home</a>
                 <a href="{{ url_for('calories')}}">Calories</a>
+                <a href="{{ url_for('profile') }}">Profile</a>
             </div>
         </nav>
         <div class="container">

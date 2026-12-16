@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+<h1>⚖️ Profile</h1>
+
+<div class="card">
+    <form action="{{ url_for('profile') }}" method="POST" class="profile-form">
+        <label>Weight (kg)
+            <input type="number" name="weight" step="0.1" min="1"
+                   value="{{ profile.weight if profile else '' }}" required>
+        </label>
+        <label>Height (cm)
+            <input type="number" name="height" step="0.1" min="1"
+                   value="{{ profile.height if profile else '' }}" required>
+        </label>
+        <label>Age
+            <input type="number" name="age" min="1"
+                   value="{{ profile.age if profile else '' }}" required>
+        </label>
+        <label>Sex
+            <select name="sex">
+                <option value="male" {{ 'selected' if profile and profile.sex == 'male' }}>Male</option>
+                <option value="female" {{ 'selected' if profile and profile.sex == 'female' }}>Female</option>
+            </select>
+        </label>
+        <label>Activity
+            <select name="activity">
+                {% for key, label in [('sedentary', 'Sedentary'), ('light', 'Light (1-3x/week)'),
+                                      ('moderate', 'Moderate (3-5x/week)'), ('active', 'Active (6-7x/week)'),
+                                      ('very_active', 'Very active')] %}
+                    <option value="{{ key }}" {{ 'selected' if profile and profile.activity == key }}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Goal
+            <select name="goal">
+                {% for key, label in [('lose', 'Lose weight'), ('maintain', 'Maintain'), ('gain', 'Gain weight')] %}
+                    <option value="{{ key }}" {{ 'selected' if profile and profile.goal == key }}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        {% if error %}<p class="error">{{ error }}</p>{% endif %}
+        <button type="submit">Save Profile</button>
+    </form>
+</div>
+
+{% if targets %}
+<div class="card">
+    <h2>Daily Targets</h2>
+    <div class="totals">
+        <div><strong>{{ targets.calories }}</strong><span>kcal</span></div>
+        <div><strong>{{ targets.protein }}g</strong><span>protein</span></div>
+        <div><strong>{{ targets.carbs }}g</strong><span>carbs</span></div>
+        <div><strong>{{ targets.fat }}g</strong><span>fat</span></div>
+        <div><strong>{{ targets.fiber }}g</strong><span>fiber</span></div>
+    </div>
+    <p class="note">Estimates based on the Mifflin-St Jeor formula, not medical advice.</p>
+</div>
+{% endif %}
+{% endblock %}

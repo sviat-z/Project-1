@@ -33,6 +33,26 @@
             <span></span>
         {% endif %}
     </div>
+    {% if targets %}
+    <div class="progress-list">
+        {% for key, label, unit in [('calories', 'Calories', 'kcal'), ('protein', 'Protein', 'g'),
+                                    ('carbs', 'Carbs', 'g'), ('fat', 'Fat', 'g'), ('fiber', 'Fiber', 'g')] %}
+            {% set value = totals[key] %}
+            {% set goal = targets[key] %}
+            {% set pct = (value / goal * 100) if goal else 0 %}
+            <div class="progress-row">
+                <div class="progress-label">
+                    <span>{{ label }}</span>
+                    <span>{{ value|round|int if key == 'calories' else value|round(1) }} / {{ goal }} {{ unit }}</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill {{ 'over' if key == 'calories' and pct > 100 }}"
+                         style="width: {{ [pct, 100]|min }}%"></div>
+                </div>
+            </div>
+    {% endfor %}
+    </div>
+    {% else %}
     <div class="totals">
         <div><strong>{{ totals.calories }}</strong><span>kcal</span></div>
         <div><strong>{{ totals.protein|round(1) }}g</strong><span>protein</span></div>
@@ -40,6 +60,8 @@
         <div><strong>{{ totals.fat|round(1) }}g</strong><span>fat</span></div>
         <div><strong>{{ totals.fiber|round(1) }}g</strong><span>fiber</span></div>
     </div>
+    <p class="note"><a href="{{ url_for('profile') }}">Set up your profile</a> to see daily targets.</p>
+    {% endif %}
 </div>
 
 <div class="card">
