@@ -1,5 +1,6 @@
-import os
 import json
+import os
+
 from dotenv import load_dotenv
 from google import genai
 
@@ -11,6 +12,7 @@ Estimate the nutrition for this meal: "{food}"
 Return ONLY JSON with these keys (numbers, no units):
 {{"calories": int, "protein": float, "carbs": float, "fat": float, "fiber": float}}"""
 
+
 def estimate_nutrition(food_text):
     """Повертає словник з калоріями і макросами, або None при помилці."""
     try:
@@ -20,9 +22,10 @@ def estimate_nutrition(food_text):
             config={"response_mime_type": "application/json"},
         )
         return json.loads(response.text)
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001 - AI must never crash the app
         print("AI error:", e)
         return None
+
 
 # Швидкий тест: python3 ai.py
 if __name__ == "__main__":
