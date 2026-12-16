@@ -2,7 +2,7 @@
 
 A web app for tracking calories and daily activity, with AI-powered nutrition analysis.
 
-## Current Features (v0.3.0)
+## Current Features (v0.4.0)
 - Home page with navigation between features
 - Log food entries in plain text (e.g. "2 eggs and toast")
 - AI estimates calories, protein, carbs, fat and fiber (Google Gemini API)
@@ -10,10 +10,11 @@ A web app for tracking calories and daily activity, with AI-powered nutrition an
 - Daily totals and day-by-day history
 - Delete entries
 - Entries stored in a SQLite database
+- User profile with daily calorie and nutrient targets
+- Progress bars toward daily targets
 
 ## Planned
 ## Planned
-- User profile (weight, height, goals) with daily calorie and nutrient targets
 - Activity tracking (steps, workouts)
 - Food recognition from photos
 - Dashboard with charts and AI analysis

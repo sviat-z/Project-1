@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.4.0] - 2026-12-16
+### Added
+- User profile: weight, height, age, sex, activity level and goal
+- Daily calorie and nutrient targets (Mifflin-St Jeor formula)
+- Progress bars toward daily targets on the calories page
+
 ## [0.3.0] - 2026-12-08
 ### Added
 - Delete button for food entries
